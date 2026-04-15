@@ -10,7 +10,7 @@
 
 一个用于构建和维护持久化 LLM wiki 的通用 CLI 工具。
 
-灵感来自 LLM Wiki Pattern（Vannevar Bush 的 Memex + LLM 维护），`memex` 为所有 agent（Claude Code、Codex、Cursor 等）提供**无状态原语**。CLI 不直接调用 LLM API（`distill` 除外，它通过 shell 调用 `claude -p` 作为编排器）。所有语义决策（ingest、cross-reference、综合分析）都交给 agent。
+灵感来自 Karpathy 的 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern（Vannevar Bush 的 Memex + LLM 维护），`memex` 为所有 agent（Claude Code、Codex、Cursor 等）提供**无状态原语**。CLI 不直接调用 LLM API（`distill` 除外，它通过 shell 调用 `claude -p` 作为编排器）。所有语义决策（ingest、cross-reference、综合分析）都交给 agent。
 
 ---
 

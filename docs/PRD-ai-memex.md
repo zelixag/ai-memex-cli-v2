@@ -17,7 +17,7 @@ LLM agent（Claude Code、Codex、Cursor 等）每次新对话都是从零开始
 
 ### 1.2 机会
 
-Vannevar Bush 在 1945 年提出 Memex 概念——个人化的知识存储与关联检索。他的愿景缺少一个关键环节：**维护**。LLM 恰好填补了这个空白——LLM 不厌倦重复性工作，能够跨文件维护一致性。
+灵感来自 Karpathy 的 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern。Vannevar Bush 在 1945 年提出 Memex 概念——个人化的知识存储与关联检索。他的愿景缺少一个关键环节：**维护**。LLM 恰好填补了这个空白——LLM 不厌倦重复性工作，能够跨文件维护一致性。
 
 ### 1.3 核心产品目标
 

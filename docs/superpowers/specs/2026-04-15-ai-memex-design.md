@@ -8,7 +8,7 @@
 
 A general-purpose CLI for building and maintaining persistent LLM wikis.
 
-Inspired by the LLM Wiki pattern (Bush's Memex + LLM maintenance), `memex` provides **stateless primitives** that any agent (Claude Code, Codex, Cursor, etc.) can invoke to operate on a wiki. The CLI does **not** call LLM APIs directly, except for the `distill` command which shells out to `claude -p` as an orchestrator. All semantic decisions (ingest, cross-referencing, synthesis) are left to the agent.
+Inspired by Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern (Bush's Memex + LLM maintenance), `memex` provides **stateless primitives** that any agent (Claude Code, Codex, Cursor, etc.) can invoke to operate on a wiki. The CLI does **not** call LLM APIs directly, except for the `distill` command which shells out to `claude -p` as an orchestrator. All semantic decisions (ingest, cross-referencing, synthesis) are left to the agent.
 
 ## Architecture
 
