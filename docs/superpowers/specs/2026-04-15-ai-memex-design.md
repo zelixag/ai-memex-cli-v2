@@ -253,27 +253,27 @@ Use `[[page-name]]` for internal links.
 
 ### Core Commands (MVP)
 
-| Command | Description |
-|---------|-------------|
-| `memex init [<path>] --scope global\|local --scene ...` | Initialize vault + AGENTS.md template |
-| `memex distill <session.jsonl> [--out] [--no-llm]` | Distill session JSONL to raw markdown (calls `claude -p`) |
-| `memex ingest <raw-file\|--all> [--no-llm] [--dry-run]` | Orchestrate agent to ingest raw source into wiki |
-| `memex watch [--path raw/] [--daemon]` | Watch raw/ for changes and auto-ingest |
-| `memex glob --project <dir> [--into] [--keywords auto\|list] [--max 30]` | Project relevant global wiki pages into local vault |
-| `memex inject --task <desc>\|--keywords <list> [--format md\|json] [--max-tokens N]` | Explicitly output wiki context for agent consumption |
-| `memex lint [--scene] [--check ...] [--json]` | Scan wiki health and output structured report |
-| `memex search <query> [--engine ripgrep\|qmd\|hybrid] [--semantic] [--json]` | Search wiki pages |
-| `memex new <entity\|concept\|source\|summary> <name> --scene` | Scaffold a new wiki page from template |
-| `memex log <action> [--target] [--note]` | Append a formatted entry to `log.md` |
-| `memex install-hooks [--agent claude-code] [--events sessionstart,sessionend]` | Install agent hooks |
+| Command | Who Calls | Description |
+|---------|-----------|-------------|
+| `memex init [<path>] --scope global\|local --scene ...` | **user** | Initialize vault + AGENTS.md template |
+| `memex distill <session.jsonl> [--out] [--no-llm]` | **SessionEnd hook / user** | Distill session JSONL to raw markdown (calls `claude -p`) |
+| `memex ingest <raw-file\|--all> [--no-llm] [--dry-run]` | **user / hook / watch** | Orchestrate agent to ingest raw source into wiki |
+| `memex watch [--path raw/] [--daemon]` | **user / daemon** | Watch raw/ for changes and auto-ingest |
+| `memex glob --project <dir> [--into] [--keywords auto\|list] [--max 30]` | **SessionStart hook / user** | Project relevant global wiki pages into local vault |
+| `memex inject --task <desc>\|--keywords <list> [--format md\|json] [--max-tokens N]` | **agent / user** | Explicitly output wiki context for agent consumption |
+| `memex lint [--scene] [--check ...] [--json]` | **agent / periodic hook** | Scan wiki health and output structured report |
+| `memex search <query> [--engine ripgrep\|qmd\|hybrid] [--semantic] [--json]` | **agent** | Search wiki pages |
+| `memex new <entity\|concept\|source\|summary> <name> --scene` | **agent** | Scaffold a new wiki page from template |
+| `memex log <action> [--target] [--note]` | **agent** | Append a formatted entry to `log.md` |
+| `memex install-hooks [--agent claude-code] [--events sessionstart,sessionend]` | **user** | Install agent hooks |
 
 ### Utility Commands
 
-| Command | Description |
-|---------|-------------|
-| `memex status` | Vault overview: pending raw, wiki count, orphans, recent ingests |
-| `memex link-check [--fix]` | Validate `[[links]]` and suggest fixes |
-| `memex index validate` | Check `index.md` coverage against actual wiki pages |
+| Command | Who Calls | Description |
+|---------|-----------|-------------|
+| `memex status` | **user** | Vault overview: pending raw, wiki count, orphans, recent ingests |
+| `memex link-check [--fix]` | **agent / user** | Validate `[[links]]` and suggest fixes |
+| `memex index validate` | **agent** | Check `index.md` coverage against actual wiki pages |
 
 ## Key Design Decisions
 
