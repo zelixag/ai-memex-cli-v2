@@ -1,0 +1,33 @@
+{
+  "name": "ai-memex-cli",
+  "version": "0.1.0",
+  "description": "CLI for building and maintaining persistent LLM wikis",
+  "type": "module",
+  "bin": {
+    "memex": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.32.1",
+  "dependencies": {
+    "cac": "^7.0.0",
+    "chokidar": "^5.0.0",
+    "gray-matter": "^4.0.3",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
